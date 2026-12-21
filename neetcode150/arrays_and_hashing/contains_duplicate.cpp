@@ -1,18 +1,18 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
-using namespace std;
+#include <cassert>
 
 // Sort solution
 class Solution
 {
 public:
-    bool hasDuplicate(vector<int> &nums)
+    bool hasDuplicate(std::vector<int> &nums)
     {
         std::sort(nums.begin(), nums.end());
-        for (int i = 0; i < nums.size() - 1; i++)
+        for (size_t i = 1; i < nums.size(); ++i)
         {
-            if (nums[i] == nums[i + 1])
+            if (nums[i - 1] == nums[i])
             {
                 return true;
             }
@@ -24,13 +24,20 @@ public:
 int main()
 {
     Solution s;
-    vector<int> nums = {1, 2, 3, 3};
+    std::vector<int> nums = {1, 2, 3, 3};
 
     bool isdup = s.hasDuplicate(nums);
-    cout << boolalpha << isdup << endl;
+    assert(isdup == true);
 
-    nums = {1, 2, 3 ,4};
+    nums = {};
     isdup = s.hasDuplicate(nums);
-    cout << boolalpha << isdup << endl;
+    assert(isdup == false);
+
+    nums = {42};
+    isdup = s.hasDuplicate(nums);
+    assert(isdup == false);
+
+    nums = {-3, 0, -3};
+    assert(isdup == false);
     return 0;
 }
