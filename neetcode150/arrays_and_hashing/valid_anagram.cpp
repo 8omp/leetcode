@@ -7,13 +7,14 @@ using namespace std;
 class Solution
 {
 public:
-    bool isAnagram(string &s, string &t)
+    bool isAnagram(const string &s, const string &t)
     {
         if (s.size() != t.size())
         {
             return false;
         }
         unordered_map<char, int> freq;
+        freq.reserve(26); // lowercase English only
 
         for (char c : s)
         {
@@ -27,8 +28,8 @@ public:
                 return false;
             }
 
-            freq[c]--;
-            if(freq[c] < 0){
+            it->second--;
+            if(it->second < 0){
                 return false;
             }
         }
