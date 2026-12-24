@@ -20,22 +20,24 @@ public:
         {
             freqS[c]++;
         }
+
         for (char c : t)
         {
             freqT[c]++;
         }
 
-        for (char c : s)
+        for (const auto &[ch, count] : freqS)
         {
-            auto itS = freqS.find(c);
-            auto itT = freqT.find(c);
-            if (itS != freqS.end() && itT != freqT.end())
+            auto itT = freqT.find(ch);
+            if (itT != freqT.end())
             {
-                if (itS->second != itT->second)
+                if (itT->second != count)
                 {
                     return false;
                 }
-            }else{
+            }
+            else
+            {
                 return false;
             }
         }
