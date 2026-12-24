@@ -7,37 +7,28 @@ using namespace std;
 class Solution
 {
 public:
-    bool isAnagram(string s, string t)
+    bool isAnagram(string &s, string &t)
     {
         if (s.size() != t.size())
         {
             return false;
         }
-        unordered_map<char, int> freqS;
-        unordered_map<char, int> freqT;
+        unordered_map<char, int> freq;
 
         for (char c : s)
         {
-            freqS[c]++;
+            freq[c]++;
         }
 
         for (char c : t)
         {
-            freqT[c]++;
-        }
-
-        for (const auto &[ch, count] : freqS)
-        {
-            auto itT = freqT.find(ch);
-            if (itT != freqT.end())
-            {
-                if (itT->second != count)
-                {
-                    return false;
-                }
+            auto it = freq.find(c);
+            if(it == freq.end()){
+                return false;
             }
-            else
-            {
+
+            freq[c]--;
+            if(freq[c] < 0){
                 return false;
             }
         }
