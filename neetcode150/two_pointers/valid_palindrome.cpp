@@ -7,7 +7,7 @@ using namespace std;
 class Solution
 {
 public:
-    bool isPalindrome(string s)
+    bool isPalindrome(const string &s)
     {
         int left = 0;
         int right = static_cast<int>(s.size()) - 1;
@@ -37,10 +37,7 @@ public:
                     --right;
                 }
             }
-
-            s[left] = tolower(static_cast<unsigned char>(s[left]));
-            s[right] = tolower(static_cast<unsigned char>(s[right]));
-            if (s[left] != s[right])
+            if (tolower(static_cast<unsigned char>(s[left])) != tolower(static_cast<unsigned char>(s[right])))
             {
                 return false;
             }
