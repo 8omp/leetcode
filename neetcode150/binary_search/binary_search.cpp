@@ -8,10 +8,11 @@ public:
     {
         int left = 0;
         int right = static_cast<int>(nums.size()) - 1;
-        int mid = left + (right - left) / 2;
 
-        while (left < right)
+        while (left <= right)
         {
+            int mid = left + (right - left) / 2;
+
             if (nums[mid] == target)
             {
                 return mid;
@@ -24,18 +25,9 @@ public:
             {
                 right = mid - 1;
             }
-
-            mid = left + (right - left) / 2;
         }
 
-        if (nums[mid] == target)
-        {
-            return mid;
-        }
-        else
-        {
-            return -1;
-        }
+        return -1;
     }
 };
 
@@ -50,5 +42,11 @@ int main()
     target = 3;
     ret = sol.search(nums, target);
     assert(ret == -1);
+
+    nums = {-1, 0, 2, 4, 6};
+    target = 4;
+    ret = sol.search(nums, target);
+    assert(ret == 3);
+
     return 0;
 }
