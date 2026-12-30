@@ -20,30 +20,18 @@ public:
         }
 
         ListNode *current = head;
-        ListNode *prev = head;
-        ListNode *tmpnext = head->next;
+        ListNode *prev = nullptr;
+        ListNode *tmpnext = head;
         while (current != nullptr)
         {
-            if (current == head)
-            {
-                prev->next = nullptr;
-            }
-            else
-            {
-                current->next = prev;
-                prev = current;
-            }
-
-            if (tmpnext == nullptr)
-            {
-                break;
-            }
-            
-            current = tmpnext;
             tmpnext = tmpnext->next;
+            current->next = prev;
+            prev = current;
+
+            current = tmpnext;
         }
 
-        return current;
+        return prev;
     }
 };
 
