@@ -1,4 +1,4 @@
-
+#include <iostream>
 
 struct ListNode
 {
@@ -24,20 +24,10 @@ public:
 
         ListNode *l1 = list1;
         ListNode *l2 = list2;
-        ListNode *merged;
-        if(l1->val <= l2->val){
-            merged = l1;
-            l1 = l1->next;
-        }else{
-            merged = l2;
-            l2 = l2->next;
-        }
-
-        ListNode *dummy;
-        dummy->next = merged;
+        ListNode dummy;
+        ListNode *merged = &dummy;
 
         while(1){
-
             if(l1 == nullptr){
                 merged->next = l2;
                 break;
@@ -59,10 +49,26 @@ public:
             merged = merged->next;
         }
 
-        return dummy;
+        return dummy.next;
     }
 };
 
 int main(){
+    Solution sol;
+    // list1: [1, 2, 4]
+    ListNode a3(4);
+    ListNode a2(2, &a3);
+    ListNode a1(1, &a2);
+
+    // list2: [1, 3, 5]
+    ListNode b3(5);
+    ListNode b2(3, &b3);
+    ListNode b1(1, &b2);
+
+    ListNode *ptr = sol.mergeTwoLists(&a1, &b1); // メソッド名はご自身のものに合わせてください
+    while (ptr != nullptr) {
+        std::cout << ptr->val << '\n';
+        ptr = ptr->next;
+    }
     return 0;
 }
